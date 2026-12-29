@@ -1,35 +1,13 @@
-import { useEffect, useMemo } from 'react';
-import createCache from '@emotion/cache';
-import { prefixer } from 'stylis';
+'use client';
+
 import rtlPlugin from 'stylis-plugin-rtl';
-import { CacheProvider } from '@emotion/react';
+import type { ReactNode } from 'react';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  themeDirection: 'rtl' | 'ltr';
-  children: React.ReactNode;
-};
-
-export default function RTL({ children, themeDirection }: Props) {
-  useEffect(() => {
-    document.dir = themeDirection;
-  }, [themeDirection]);
-
-  // const cacheRtl = useMemo(
-  //   () =>
-  //     createCache({
-  //       key: 'rtl',
-  //       prepend: true,
-  //       // @ts-expect-error stylis-plugin-rtl currently exposes an incompatible plugin type.
-  //       stylisPlugins: [prefixer, rtlPlugin],
-  //     }),
-  //   []
-  // );
-
-  // if (themeDirection === 'rtl') {
-  //   return <CacheProvider value={cacheRtl}>{children}</CacheProvider>;
-  // }
-
-  return <>{children}</>;
+export default function RightToLeft({ children }: { children: ReactNode }) {
+  return (
+    <AppRouterCacheProvider options={{ key: 'mui-rtl', stylisPlugins: [rtlPlugin] }}>
+      {children}
+    </AppRouterCacheProvider>
+  );
 }

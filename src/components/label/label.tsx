@@ -1,40 +1,36 @@
-import { forwardRef } from 'react';
+import { Box, type SxProps, type Theme } from '@mui/material';
+import type { ReactNode } from 'react';
 
-import Box from '@mui/material/Box';
+type Props = {
+  children: ReactNode;
+  color?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
+  variant?: 'filled' | 'soft';
+  sx?: SxProps<Theme>;
+};
 
-import { LabelProps } from './types';
-import { StyledLabel } from './styles';
-
-const Label = forwardRef<HTMLSpanElement, LabelProps>(
-  ({ children, color = 'default', variant = 'soft', startIcon, endIcon, sx, ...other }, ref) => {
-    const iconStyles = {
-      width: 16,
-      height: 16,
-      '& svg, img': { width: 1, height: 1, objectFit: 'cover' },
-    };
-
-    return (
-      <StyledLabel
-        ref={ref}
-        component="span"
-        ownerState={{ color, variant }}
-        sx={{
-          ...(startIcon && { pl: 0.75 }),
-          ...(endIcon && { pr: 0.75 }),
-          ...sx,
-        }}
-        {...other}
-      >
-        {startIcon && <Box sx={{ mr: 0.75, ...iconStyles }}>{startIcon}</Box>}
-
-        {children}
-
-        {endIcon && <Box sx={{ ml: 0.75, ...iconStyles }}>{endIcon}</Box>}
-      </StyledLabel>
-    );
-  }
-);
-
-Label.displayName = 'Label';
-
-export default Label;
+export default function Label({ children, color = 'primary', variant = 'soft', sx }: Props) {
+  return (
+    <Box
+      component="span"
+      sx={[
+        (theme) => ({
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 0.5,
+          px: 1.25,
+          py: 0.375,
+          borderRadius: 999,
+          fontSize: 12,
+          fontWeight: 700,
+          lineHeight: 1.6,
+          ...(variant === 'filled'
+            ? { bgcolor: theme.palette[color].main, color: theme.palette[color].contrastText }
+            : { bgcolor: theme.palette[color].lighter, color: theme.palette[color].dark }),
+        }),
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      {children}
+    </Box>
+  );
+}

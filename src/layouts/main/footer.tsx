@@ -1,168 +1,99 @@
-import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
+'use client';
 
-import { paths } from 'src/routes/paths';
-import { usePathname } from 'src/routes/hooks';
-import { RouterLink } from 'src/routes/components';
+import Link from 'next/link';
+import { Box, Button, Container, Divider, IconButton, Stack, TextField, Typography } from '@mui/material';
 
-import { _socials } from 'src/_mock';
-
-import Logo from 'src/components/logo';
 import Iconify from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
+import { Logo } from './header';
 
-const LINKS = [
-  {
-    headline: 'Minimal',
-    children: [
-      { name: 'About us', href: paths.about },
-      { name: 'Contact us', href: paths.contact },
-      { name: 'FAQs', href: paths.faqs },
-    ],
-  },
-  {
-    headline: 'Legal',
-    children: [
-      { name: 'Terms and Condition', href: '#' },
-      { name: 'Privacy Policy', href: '#' },
-    ],
-  },
-  {
-    headline: 'Contact',
-    children: [{ name: 'support@minimals.cc', href: '#' }],
-  },
+const columns = [
+  { title: 'دسترسی سریع', links: ['خانه', 'فروشگاه', 'وبلاگ', 'درباره ما'] },
+  { title: 'خدمات مشتریان', links: ['پیگیری سفارش', 'شرایط بازگشت کالا', 'گارانتی محصولات', 'سؤالات متداول'] },
+  { title: 'تماس با ما', links: ['۰۲۱-۹۱۰۰۹۱۰۰', 'info@nesta.ir', 'تهران، خیابان ولیعصر، مجتمع مبلمان نستا'] },
 ];
 
-// ----------------------------------------------------------------------
-
 export default function Footer() {
-  const pathname = usePathname();
-
-  const homePage = pathname === '/';
-
-  const simpleFooter = (
-    <Box
-      component="footer"
-      sx={{
-        py: 5,
-        textAlign: 'center',
-        position: 'relative',
-        bgcolor: 'background.default',
-      }}
-    >
-      <Container>
-        <Logo sx={{ mb: 1, mx: 'auto' }} />
-
-        <Typography variant="caption" component="div">
-          © All rights reserved
-          <br /> made by
-          <Link href="https://minimals.cc/"> minimals.cc </Link>
-        </Typography>
-      </Container>
-    </Box>
-  );
-
-  const mainFooter = (
-    <Box
-      component="footer"
-      sx={{
-        position: 'relative',
-        bgcolor: 'background.default',
-      }}
-    >
-      <Divider />
-
-      <Container
-        sx={{
-          pt: 10,
-          pb: 5,
-          textAlign: { xs: 'center', md: 'unset' },
-        }}
-      >
-        <Logo sx={{ mb: 3 }} />
-
-        <Grid
-          container sx={{ justifyContent: {
-            xs: 'center',
-            md: 'space-between',
-          } }}
+  return (
+    <Box component="footer" sx={{ bgcolor: 'grey.900', color: 'grey.200', mt: 10, pb: { xs: 12, md: 0 } }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 6, md: 8 } }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gap: 5,
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: '1.4fr 1fr 1fr 1.2fr 1.6fr' },
+          }}
         >
-          <Grid size={{ xs: 8, md: 3 }}>
-            <Typography
-              variant="body2"
-              sx={{
-                maxWidth: 270,
-                mx: { xs: 'auto', md: 'unset' },
-              }}
-            >
-              The starting point for your next project with Minimal UI Kit, built on the newest
-              version of Material-UI ©, ready to be customized to your style.
+          <Stack spacing={2} alignItems="flex-start">
+            <Box sx={{ '& a': { color: '#fff !important' } }}>
+              <Logo />
+            </Box>
+            <Typography variant="body2" sx={{ color: 'grey.400' }}>
+              نستا؛ انتخابی برای خانه‌های گرم، مینیمال و ماندگار. مبلمان دست‌ساز با پارچه‌های باکیفیت و طراحی ماندگار.
             </Typography>
-
-            <Stack
-              direction="row"
-              sx={[{
-                mt: 3,
-                mb: { xs: 5, md: 0 },
-              }, { justifyContent: { xs: 'center', md: 'flex-start' } }]}
-            >
-              {_socials.map((social) => (
-                <IconButton
-                  key={social.name}
-                  sx={{
-                    '&:hover': {
-                      bgcolor: alpha(social.color, 0.08),
-                    },
-                  }}
-                >
-                  <Iconify color={social.color} icon={social.icon} />
+            <Stack direction="row" spacing={1}>
+              {['mdi:instagram', 'mdi:pinterest', 'mdi:telegram', 'mdi:whatsapp'].map((icon) => (
+                <IconButton key={icon} sx={{ color: 'grey.300', border: '1px solid', borderColor: 'grey.700' }} aria-label={icon}>
+                  <Iconify icon={icon} width={19} />
                 </IconButton>
               ))}
             </Stack>
-          </Grid>
+          </Stack>
 
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Stack spacing={5} direction={{ xs: 'column', md: 'row' }}>
-              {LINKS.map((list) => (
-                <Stack
-                  key={list.headline}
-                  spacing={2}
-                  sx={[{ width: 1 }, { alignItems: { xs: 'center', md: 'flex-start' } }]}
+          {columns.map((column) => (
+            <Stack key={column.title} spacing={1.5}>
+              <Typography variant="subtitle1" sx={{ color: 'common.white' }}>
+                {column.title}
+              </Typography>
+              {column.links.map((link) => (
+                <Typography
+                  key={link}
+                  component={Link}
+                  href="#"
+                  variant="body2"
+                  sx={{ color: 'grey.400', textDecoration: 'none', '&:hover': { color: 'primary.light' } }}
                 >
-                  <Typography component="div" variant="overline">
-                    {list.headline}
-                  </Typography>
-
-                  {list.children.map((link) => (
-                    <Link
-                      key={link.name}
-                      component={RouterLink}
-                      href={link.href}
-                      variant="body2" sx={{ color: "inherit" }}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </Stack>
+                  {link}
+                </Typography>
               ))}
             </Stack>
-          </Grid>
-        </Grid>
+          ))}
 
-        <Typography variant="body2" sx={{ mt: 10 }}>
-          © 2021. All rights reserved
-        </Typography>
+          <Stack spacing={2}>
+            <Typography variant="subtitle1" sx={{ color: 'common.white' }}>
+              خبرنامه نستا
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'grey.400' }}>
+              برای دریافت تخفیف‌ها و مقاله‌های جدید عضو شوید.
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <TextField
+                size="small"
+                placeholder="ایمیل شما"
+                sx={{
+                  flexGrow: 1,
+                  '& .MuiOutlinedInput-root': { bgcolor: 'grey.800', color: 'common.white', borderRadius: 999 },
+                  '& input::placeholder': { color: 'grey.500', opacity: 1 },
+                }}
+              />
+              <Button variant="contained" color="primary">
+                عضویت
+              </Button>
+            </Stack>
+          </Stack>
+        </Box>
+
+        <Divider sx={{ borderColor: 'grey.800', my: 4 }} />
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          justifyContent="space-between"
+          spacing={1}
+          sx={{ color: 'grey.500' }}
+        >
+          <Typography variant="caption">© ۱۴۰۵ نستا — تمامی حقوق محفوظ است.</Typography>
+          <Typography variant="caption">حریم خصوصی · قوانین و مقررات</Typography>
+        </Stack>
       </Container>
     </Box>
   );
-
-  return homePage ? simpleFooter : mainFooter;
 }

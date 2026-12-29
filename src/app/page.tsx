@@ -1,14 +1,5 @@
-import { HomeView } from 'src/sections/home/view';
+import HomeView from 'src/sections/home/view/home-view';
 
-// ----------------------------------------------------------------------
-
-export const metadata = {
-  title: 'Minimal: The starting point for your next project',
-};
-
-export default function HomePage() {
-  // return (
-  //   <>hello home</>
-  // )
+export default function Page() {
   return <HomeView />;
 }

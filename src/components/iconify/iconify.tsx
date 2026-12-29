@@ -1,25 +1,16 @@
-import { forwardRef } from 'react';
 import { Icon } from '@iconify/react';
+import { Box, type SxProps, type Theme } from '@mui/material';
 
-import Box, { BoxProps } from '@mui/material/Box';
+type Props = {
+  icon: string;
+  width?: number;
+  sx?: SxProps<Theme>;
+};
 
-import { IconifyProps } from './types';
-
-// ----------------------------------------------------------------------
-
-interface Props extends BoxProps {
-  icon: IconifyProps;
+export default function Iconify({ icon, width = 22, sx }: Props) {
+  return (
+    <Box component="span" sx={{ display: 'inline-flex', flexShrink: 0, ...sx }}>
+      <Icon icon={icon} width={width} height={width} />
+    </Box>
+  );
 }
-
-const Iconify = forwardRef<SVGElement, Props>(({ icon, width = 20, sx, ...other }, ref) => (
-  <Box
-    ref={ref}
-    component={Icon}
-    className="component-iconify"
-    icon={icon}
-    sx={{ width, height: width, ...sx }}
-    {...other}
-  />
-));
-
-export default Iconify;

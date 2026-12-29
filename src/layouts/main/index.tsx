@@ -1,38 +1,19 @@
-import Box from '@mui/material/Box';
+import type { ReactNode } from 'react';
+import { Box } from '@mui/material';
 
-import { usePathname } from 'src/routes/hooks';
-
-import Footer from './footer';
 import Header from './header';
+import Footer from './footer';
+import BottomNav from './bottom-nav';
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  children: React.ReactNode;
-};
-
-export default function MainLayout({ children }: Props) {
-  const pathname = usePathname();
-
-  const homePage = pathname === '/';
-
+export default function MainLayout({ children }: { children: ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Header />
-
-      <Box
-        component="main"
-        sx={{
-          flexGrow: 1,
-          ...(!homePage && {
-            pt: { xs: 8, md: 10 },
-          }),
-        }}
-      >
+      <Box component="main" sx={{ flexGrow: 1 }}>
         {children}
       </Box>
-
-      {/* <Footer /> */}
+      <Footer />
+      <BottomNav />
     </Box>
   );
 }

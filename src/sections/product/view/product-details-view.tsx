@@ -1,191 +1,102 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
+import { Box, Breadcrumbs, Button, Container, Stack, Typography } from '@mui/material';
 
-import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-import Tabs from '@mui/material/Tabs';
-import Card from '@mui/material/Card';
-import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-
+import type { Product } from 'src/types/product';
 import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
-
-import { useGetProduct } from 'src/api/product';
-import { PRODUCT_PUBLISH_OPTIONS } from 'src/_mock';
+import { getRelatedProducts } from 'src/data/products';
+import { fToman } from 'src/utils/format-number';
+import { useCart } from 'src/contexts/cart-context';
 
 import Iconify from 'src/components/iconify';
-import EmptyContent from 'src/components/empty-content';
-import { useSettingsContext } from 'src/components/settings';
 
-import { ProductDetailsSkeleton } from '../product-skeleton';
-import ProductDetailsReview from '../product-details-review';
-import ProductDetailsSummary from '../product-details-summary';
-import ProductDetailsToolbar from '../product-details-toolbar';
-import ProductDetailsCarousel from '../product-details-carousel';
-import ProductDetailsDescription from '../product-details-description';
+import ProductTabs from '../product-tabs';
+import ProductGallery from '../product-gallery';
+import ProductBuyPanel from '../product-buy-panel';
+import RelatedProductsSlider from '../related-products-slider';
 
 // ----------------------------------------------------------------------
 
-const SUMMARY = [
-  {
-    title: '100% Original',
-    description: 'Chocolate bar candy canes ice cream toffee cookie halvah.',
-    icon: 'solar:verified-check-bold',
-  },
-  {
-    title: '10 Day Replacement',
-    description: 'Marshmallow biscuit donut dragée fruitcake wafer.',
-    icon: 'solar:clock-circle-bold',
-  },
-  {
-    title: 'Year Warranty',
-    description: 'Cotton candy gingerbread cake I love sugar sweet.',
-    icon: 'solar:shield-check-bold',
-  },
-];
+export default function ProductDetailsView({ product }: { product: Product }) {
+  const { addItem } = useCart();
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  id: string;
-};
-
-export default function ProductDetailsView({ id }: Props) {
-  const { product, productLoading, productError } = useGetProduct(id);
-
-  const settings = useSettingsContext();
-
-  const [currentTab, setCurrentTab] = useState('description');
-
-  const [publish, setPublish] = useState('');
-
-  useEffect(() => {
-    if (product) {
-      setPublish(product?.publish);
-    }
-  }, [product]);
-
-  const handleChangePublish = useCallback((newValue: string) => {
-    setPublish(newValue);
-  }, []);
-
-  const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
-    setCurrentTab(newValue);
-  }, []);
-
-  const renderSkeleton = <ProductDetailsSkeleton />;
-
-  const renderError = (
-    <EmptyContent
-      filled
-      title={`${productError?.message}`}
-      action={
-        <Button
-          component={RouterLink}
-          href={paths.dashboard.product.root}
-          startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
-          sx={{ mt: 3 }}
-        >
-          Back to List
-        </Button>
-      }
-      sx={{ py: 10 }}
-    />
-  );
-
-  const renderProduct = product && (
-    <>
-      <ProductDetailsToolbar
-        backLink={paths.dashboard.product.root}
-        editLink={paths.dashboard.product.edit(`${product?.id}`)}
-        liveLink={paths.product.details(`${product?.id}`)}
-        publish={publish || ''}
-        onChangePublish={handleChangePublish}
-        publishOptions={PRODUCT_PUBLISH_OPTIONS}
-      />
-
-      <Grid container spacing={{ xs: 3, md: 5, lg: 8 }}>
-        <Grid size={{ xs: 12, md: 6, lg: 7 }}>
-          <ProductDetailsCarousel product={product} />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 5 }}>
-          <ProductDetailsSummary disabledActions product={product} />
-        </Grid>
-      </Grid>
-
-      <Box
-        sx={[{ my: 10 }, { gap: 5, display: "grid", gridTemplateColumns: {
-          xs: 'repeat(1, 1fr)',
-          md: 'repeat(3, 1fr)',
-        } }]}
-      >
-        {SUMMARY.map((item) => (
-          <Box key={item.title} sx={{ textAlign: 'center', px: 5 }}>
-            <Iconify icon={item.icon} width={32} sx={{ color: 'primary.main' }} />
-
-            <Typography variant="subtitle1" sx={{ mb: 1, mt: 2 }}>
-              {item.title}
-            </Typography>
-
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {item.description}
-            </Typography>
-          </Box>
-        ))}
-      </Box>
-
-      <Card>
-        <Tabs
-          value={currentTab}
-          onChange={handleChangeTab}
-          sx={{
-            px: 3,
-            boxShadow: (theme) => `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-          }}
-        >
-          {[
-            {
-              value: 'description',
-              label: 'Description',
-            },
-            {
-              value: 'reviews',
-              label: `Reviews (${product.reviews.length})`,
-            },
-          ].map((tab) => (
-            <Tab key={tab.value} value={tab.value} label={tab.label} />
-          ))}
-        </Tabs>
-
-        {currentTab === 'description' && (
-          <ProductDetailsDescription description={product?.description} />
-        )}
-
-        {currentTab === 'reviews' && (
-          <ProductDetailsReview
-            ratings={product.ratings}
-            reviews={product.reviews}
-            totalRatings={product.totalRatings}
-            totalReviews={product.totalReviews}
-          />
-        )}
-      </Card>
-    </>
-  );
+  console.log(product)
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-      {productLoading && renderSkeleton}
+    <Container maxWidth="xl" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 12, md: 6 } }}>
+      <Breadcrumbs
+        separator={<Iconify icon="solar:alt-arrow-left-linear" width={16} />}
+        sx={{ mb: { xs: 3, md: 4 } }}
+      >
+        <Typography component={Link} href={paths.home} variant="body2" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
+          خانه
+        </Typography>
+        <Typography component={Link} href={paths.shop} variant="body2" sx={{ color: 'text.secondary', textDecoration: 'none' }}>
+          فروشگاه
+        </Typography>
+        <Typography variant="body2" color="primary.main" sx={{ fontWeight: 700 }}>
+          {product.name}
+        </Typography>
+      </Breadcrumbs>
 
-      {productError && renderError}
+      <Box
+        sx={{
+          display: 'grid',
+          gap: { xs: 4, md: 6 },
+          gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' },
+          alignItems: 'start',
+        }}
+      >
+        <ProductGallery product={product} />
+        <ProductBuyPanel product={product} />
+      </Box>
 
-      {product && renderProduct}
+      <Box sx={{ mt: { xs: 6, md: 8 } }}>
+        <ProductTabs product={product} />
+      </Box>
+
+      <Box sx={{ mt: { xs: 6, md: 10 } }}>
+        <RelatedProductsSlider products={getRelatedProducts(product)} />
+      </Box>
+
+      {/* Mobile sticky add-to-cart bar */}
+      <Box
+        sx={{
+          display: { xs: 'block', md: 'none' },
+          position: 'fixed',
+          bottom: 64,
+          insetInline: 0,
+          zIndex: 1090,
+          bgcolor: 'rgba(255,255,255,.97)',
+          backdropFilter: 'blur(12px)',
+          borderTop: '1px solid',
+          borderColor: 'divider',
+          px: 2,
+          py: 1.5,
+        }}
+      >
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <Box sx={{ flexShrink: 0 }}>
+            <Typography variant="caption" color="text.secondary">
+              {product.name}
+            </Typography>
+            <Typography variant="subtitle1" color="primary.main">
+              {fToman(product.price)}
+            </Typography>
+          </Box>
+          <Button
+            variant="contained"
+            color="primary"
+            size="large"
+            fullWidth
+            onClick={() => addItem(product)}
+            startIcon={<Iconify icon="solar:bag-3-linear" width={20} />}
+          >
+            افزودن به سبد
+          </Button>
+        </Stack>
+      </Box>
     </Container>
   );
 }

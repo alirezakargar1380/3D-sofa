@@ -1,66 +1,48 @@
-// ----------------------------------------------------------------------
-
-export type IPostFilterValue = string;
-
-export type IPostFilters = {
-  publish: string;
+export type BlogAuthor = {
+  name: string;
+  role: string;
+  avatar: string;
+  bio: string;
 };
 
-// ----------------------------------------------------------------------
+export type ArticleBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'heading'; id: string; text: string }
+  | { type: 'quote'; text: string; author?: string }
+  | {
+      type: 'table';
+      title: string;
+      columns: string[];
+      rows: { cells: string[]; rating?: number }[];
+    }
+  | { type: 'checklist'; title: string; items: string[] }
+  | { type: 'image'; src: string; caption: string }
+  | { type: 'tip'; title: string; text: string }
+  | { type: 'faq'; title: string; items: { question: string; answer: string }[] };
 
-export type IPostHero = {
+export type BlogPost = {
+  id: string;
+  slug: string;
   title: string;
-  coverUrl: string;
-  createdAt?: Date;
-  author?: {
-    name: string;
-    avatarUrl: string;
-  };
+  subtitle: string;
+  excerpt: string;
+  category: string;
+  cover: string;
+  coverCaption: string;
+  author: BlogAuthor;
+  date: string;
+  readTime: number;
+  views: number;
+  tags: string[];
+  featured?: boolean;
+  content: ArticleBlock[];
 };
 
-export type IPostComment = {
+export type BlogComment = {
   id: string;
   name: string;
-  avatarUrl: string;
-  message: string;
-  postedAt: Date;
-  users: {
-    id: string;
-    name: string;
-    avatarUrl: string;
-  }[];
-  replyComment: {
-    id: string;
-    userId: string;
-    message: string;
-    postedAt: Date;
-    tagUser?: string;
-  }[];
-};
-
-export type IPostItem = {
-  id: string;
-  title: string;
-  tags: string[];
-  publish: string;
-  content: string;
-  coverUrl: string;
-  metaTitle: string;
-  totalViews: number;
-  totalShares: number;
-  description: string;
-  totalComments: number;
-  totalFavorites: number;
-  metaKeywords: string[];
-  metaDescription: string;
-  comments: IPostComment[];
-  createdAt: Date;
-  favoritePerson: {
-    name: string;
-    avatarUrl: string;
-  }[];
-  author: {
-    name: string;
-    avatarUrl: string;
-  };
+  avatar: string;
+  date: string;
+  text: string;
+  likes: number;
 };

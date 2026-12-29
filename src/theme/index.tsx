@@ -1,74 +1,32 @@
 'use client';
 
-import { useMemo } from 'react';
-import merge from 'lodash/merge';
+import { useMemo, type ReactNode } from 'react';
+import { createTheme, ThemeProvider as MuiThemeProvider, CssBaseline } from '@mui/material';
 
-import CssBaseline from '@mui/material/CssBaseline';
-import { createTheme, ThemeOptions, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
-
-import { useLocales } from 'src/locales';
-
-import { useSettingsContext } from 'src/components/settings';
-
-// system
 import { palette } from './palette';
-import { shadows } from './shadows';
 import { typography } from './typography';
-// options
-import RTL from './options/right-to-left';
-import { customShadows } from './custom-shadows';
 import { componentsOverrides } from './overrides';
-import { createPresets } from './options/presets';
-import { createContrast } from './options/contrast';
+import RightToLeft from './options/right-to-left';
 
-// ----------------------------------------------------------------------
-
-type Props = {
-  children: React.ReactNode;
-};
-
-export default function ThemeProvider({ children }: Props) {
-  const { currentLang } = useLocales();
-
-  const settings = useSettingsContext();
-
-  const themeWithLocale = useMemo(() => {
-    const presets = createPresets(settings.themeColorPresets);
-    const contrast = createContrast(settings.themeContrast, settings.themeMode);
-
-    const baseTheme = createTheme({
-      palette: {
-        ...palette(settings.themeMode),
-        ...presets.palette,
-        ...contrast.palette,
-      },
-      customShadows: {
-        ...customShadows(settings.themeMode),
-        ...presets.customShadows,
-      },
-      direction: settings.themeDirection,
-      shadows: shadows(settings.themeMode),
-      shape: { borderRadius: 8 },
+export default function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useMemo(() => {
+    const base = createTheme({
+      direction: 'rtl',
+      palette,
       typography,
-    } as ThemeOptions);
-
-    const components = merge(componentsOverrides(baseTheme), contrast.components);
-
-    return createTheme(baseTheme, { components }, currentLang.systemValue);
-  }, [
-    currentLang.systemValue,
-    settings.themeColorPresets,
-    settings.themeContrast,
-    settings.themeDirection,
-    settings.themeMode,
-  ]);
+      shape: { borderRadius: 12 },
+      breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1440 } },
+    });
+    base.components = componentsOverrides(base) as typeof base.components;
+    return base;
+  }, []);
 
   return (
-    <MuiThemeProvider theme={themeWithLocale}>
-      <RTL themeDirection={settings.themeDirection}>
-        {/* <CssBaseline /> */}
+    <RightToLeft>
+      <MuiThemeProvider theme={theme}>
+        <CssBaseline />
         {children}
-      </RTL>
-    </MuiThemeProvider>
+      </MuiThemeProvider>
+    </RightToLeft>
   );
 }

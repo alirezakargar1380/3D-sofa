@@ -1,24 +1,14 @@
-/* scrollbar */
-@import 'simplebar-react/dist/simplebar.min.css';
+/* Peyda — drop the licensed woff2 files into public/fonts/peyda/ (see README there).
+   Until then the fallback stack in theme/typography.ts is used. */
+@font-face { font-family: 'Peyda'; src: url('/fonts/peyda/Peyda-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Peyda'; src: url('/fonts/peyda/Peyda-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Peyda'; src: url('/fonts/peyda/Peyda-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Peyda'; src: url('/fonts/peyda/Peyda-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 
-/* map */
-@import 'mapbox-gl/dist/mapbox-gl.css';
+html, body { height: 100%; }
+body { overscroll-behavior-y: none; }
+img { max-width: 100%; }
 
-/* editor */
-@import 'react-quill-new/dist/quill.snow.css';
-
-/* carousel */
-@import 'slick-carousel/slick/slick.css';
-@import 'slick-carousel/slick/slick-theme.css';
-
-/* lightbox */
-@import 'yet-another-react-lightbox/styles.css';
-@import 'yet-another-react-lightbox/plugins/captions.css';
-@import 'yet-another-react-lightbox/plugins/thumbnails.css';
-
-/* Fonts */
-@import './../public/fonts/index.css';
-
-body {
-    margin: 0px;
-}
+/* Swiper RTL tweaks */
+.swiper { width: 100%; }
+.swiper-pagination-bullet-active { background: #b85c38 !important; }

@@ -1,41 +1,19 @@
-import { m, MotionProps } from 'framer-motion';
+'use client';
 
-import Box, { BoxProps } from '@mui/material/Box';
-
-import { useResponsive } from 'src/hooks/use-responsive';
+import { m } from 'framer-motion';
+import type { ReactNode } from 'react';
 
 import { varContainer } from './variants';
 
-// ----------------------------------------------------------------------
-
-type IProps = BoxProps & MotionProps;
-
-interface Props extends IProps {
-  children: React.ReactNode;
-  disableAnimatedMobile?: boolean;
-}
-
-export default function MotionViewport({
-  children,
-  disableAnimatedMobile = true,
-  ...other
-}: Props) {
-  const smDown = useResponsive('down', 'sm');
-
-  if (smDown && disableAnimatedMobile) {
-    return <Box {...other}>{children}</Box>;
-  }
-
+export default function MotionViewport({ children }: { children: ReactNode }) {
   return (
-    <Box
-      component={m.div}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={varContainer()}
-      {...other}
+    <m.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-80px' }}
+      variants={varContainer}
     >
       {children}
-    </Box>
+    </m.div>
   );
 }
