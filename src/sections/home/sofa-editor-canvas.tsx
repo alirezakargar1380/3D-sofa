@@ -41,7 +41,12 @@ export default function SofaEditorCanvas({ bodyColor, armColor, pillowColor, aut
     const colors = colorsRef.current;
     const set = (name: string, hex: string) => {
       const material = materials[name];
-      if (material) material.albedoColor = Color3.FromHexString(hex).toLinearSpace();
+      if (material) {
+        material.albedoColor = Color3.FromHexString(hex).toLinearSpace();
+        // The Blender export bakes a strong cream sheen into the fabric
+        // materials; left on, it washes every chosen color out to grey.
+        if (material.sheen) material.sheen.isEnabled = false;
+      }
     };
     set('BodyFabric', colors.bodyColor);
     set('ArmFabric', colors.armColor);
@@ -90,16 +95,16 @@ export default function SofaEditorCanvas({ bodyColor, armColor, pillowColor, aut
     cameraRef.current = camera;
 
     const hemi = new HemisphericLight('hemi', new Vector3(0, 1, 0), scene);
-    hemi.intensity = 0.95;
+    hemi.intensity = 0.7;
     hemi.groundColor = Color3.FromHexString('#8A6D4F');
 
     const key = new DirectionalLight('key', new Vector3(-0.6, -1, -0.4), scene);
     key.position = new Vector3(2.5, 4, 2);
-    key.intensity = 1.6;
+    key.intensity = 1.2;
 
     const fill = new DirectionalLight('fill', new Vector3(0.7, -0.5, 0.6), scene);
     fill.position = new Vector3(-3, 2, -2);
-    fill.intensity = 0.55;
+    fill.intensity = 0.4;
 
     let disposed = false;
 
