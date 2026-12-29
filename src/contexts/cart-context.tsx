@@ -146,7 +146,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               مشاهده سبد
             </Button>
           }
-          sx={{ borderRadius: 3, alignItems: 'center' }}
+          sx={{ borderRadius: 2, alignItems: 'center' }}
         >
           {toast}
         </Alert>

@@ -21,7 +21,7 @@ export default function HomeWhyNesta() {
         scrollMarginTop: 120,
         bgcolor: 'grey.900',
         color: 'common.white',
-        borderRadius: 6,
+        borderRadius: 2,
         px: { xs: 3, md: 6 },
         py: { xs: 5, md: 7 },
       }}

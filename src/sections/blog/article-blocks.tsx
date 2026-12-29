@@ -46,7 +46,7 @@ export default function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
                   borderInlineStart: '4px solid',
                   borderColor: 'primary.main',
                   bgcolor: 'primary.lighter',
-                  borderRadius: 3,
+                  borderRadius: 2,
                   px: 3.5,
                   py: 3,
                 }}
@@ -67,7 +67,7 @@ export default function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
                 <Typography variant="h6" sx={{ mb: 2 }}>
                   {block.title}
                 </Typography>
-                <TableContainer sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, overflow: 'hidden' }}>
+                <TableContainer sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, overflow: 'hidden' }}>
                   <Table>
                     <TableHead>
                       <TableRow sx={{ bgcolor: 'grey.900' }}>
@@ -116,7 +116,7 @@ export default function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
           case 'image':
             return (
               <Box key={index}>
-                <Image src={block.src} alt={block.caption} ratio="16/9" sx={{ borderRadius: 4 }} />
+                <Image src={block.src} alt={block.caption} ratio="16/9" sx={{ borderRadius: 2 }} />
                 <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block', textAlign: 'center' }}>
                   {block.caption}
                 </Typography>
@@ -128,7 +128,7 @@ export default function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
                 key={index}
                 direction="row"
                 spacing={2}
-                sx={{ bgcolor: 'secondary.lighter', borderRadius: 3, px: 3, py: 2.5 }}
+                sx={{ bgcolor: 'secondary.lighter', borderRadius: 2, px: 3, py: 2.5 }}
               >
                 <Iconify icon="solar:lightbulb-bolt-bold" width={30} sx={{ color: 'secondary.dark', mt: 0.5 }} />
                 <Box>

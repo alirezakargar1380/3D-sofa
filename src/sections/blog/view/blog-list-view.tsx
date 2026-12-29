@@ -217,7 +217,7 @@ export default function BlogListView() {
       <Box
         sx={{
           mt: 10,
-          borderRadius: 5,
+          borderRadius: 2.5,
           bgcolor: 'grey.900',
           color: 'common.white',
           px: { xs: 3, md: 8 },

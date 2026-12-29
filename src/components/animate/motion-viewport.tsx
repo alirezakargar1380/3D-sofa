@@ -10,7 +10,7 @@ export default function MotionViewport({ children }: { children: ReactNode }) {
     <m.div
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-40px' }}
       variants={varContainer}
     >
       {children}

@@ -36,7 +36,7 @@ export default function ProductGallery({ product }: { product: Product }) {
           width: 1,
           minWidth: 0,
           overflow: 'hidden',
-          borderRadius: 5,
+          borderRadius: 2.5,
           '& .swiper': { width: 1, height: 'auto' },
           '& .swiper-slide': { height: 'auto', boxSizing: 'border-box' },
         }}
@@ -97,7 +97,7 @@ export default function ProductGallery({ product }: { product: Product }) {
               width: 84,
               p: 0,
               cursor: 'pointer',
-              borderRadius: 3,
+              borderRadius: 2,
               overflow: 'hidden',
               border: '2px solid',
               borderColor: active === index ? 'primary.main' : 'transparent',

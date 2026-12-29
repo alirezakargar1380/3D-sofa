@@ -25,7 +25,7 @@ export default function HomeNewsletter() {
       sx={{
         scrollMarginTop: 120,
         bgcolor: 'secondary.lighter',
-        borderRadius: 6,
+        borderRadius: 2,
         px: { xs: 3, md: 6 },
         py: { xs: 5, md: 6 },
         textAlign: 'center',
@@ -61,7 +61,7 @@ export default function HomeNewsletter() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="ایمیل شما"
-            sx={{ bgcolor: 'common.white', borderRadius: 3, '& fieldset': { border: 'none' } }}
+            sx={{ bgcolor: 'common.white', borderRadius: 2, '& fieldset': { border: 'none' } }}
           />
           <Button type="submit" variant="contained" color="primary" size="large" sx={{ whiteSpace: 'nowrap', px: 4 }}>
             عضویت
@@ -70,7 +70,7 @@ export default function HomeNewsletter() {
       </Stack>
 
       <Snackbar open={done} autoHideDuration={4000} onClose={() => setDone(false)}>
-        <Alert severity="success" variant="filled" onClose={() => setDone(false)} sx={{ borderRadius: 3 }}>
+        <Alert severity="success" variant="filled" onClose={() => setDone(false)} sx={{ borderRadius: 2 }}>
           عضویت شما در خبرنامه نستا ثبت شد
         </Alert>
       </Snackbar>

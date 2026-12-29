@@ -91,7 +91,7 @@ export default function CartView() {
                 <Box
                   component={Link}
                   href={paths.product.details(item.slug)}
-                  sx={{ width: { xs: 104, md: 140 }, flexShrink: 0, borderRadius: 3, overflow: 'hidden' }}
+                  sx={{ width: { xs: 104, md: 140 }, flexShrink: 0, borderRadius: 2, overflow: 'hidden' }}
                 >
                   <Image src={item.image} alt={item.name} ratio="4/3" />
                 </Box>
@@ -223,7 +223,7 @@ export default function CartView() {
       <Dialog open={checkoutOpen} onClose={() => setCheckoutOpen(false)} maxWidth="xs" fullWidth>
         <DialogTitle>پرداخت آنلاین</DialogTitle>
         <DialogContent>
-          <Alert severity="info" sx={{ borderRadius: 3 }}>
+          <Alert severity="info" sx={{ borderRadius: 2 }}>
             درگاه پرداخت در فاز بعدی به سایت اضافه می‌شود. مبلغ قابل پرداخت شما {fToman(payable)} است.
           </Alert>
         </DialogContent>

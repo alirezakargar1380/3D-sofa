@@ -136,7 +136,7 @@ export default function BlogDetailsView({ post }: { post: BlogPost }) {
 
       {/* Hero image */}
       <Box sx={{ mt: 5 }}>
-        <Image src={post.cover} alt={post.title} ratio="21/9" priority sx={{ borderRadius: 5 }} />
+        <Image src={post.cover} alt={post.title} ratio="21/9" priority sx={{ borderRadius: 2.5 }} />
         <Typography variant="caption" color="text.secondary" sx={{ mt: 1.5, display: 'block', textAlign: 'center' }}>
           {post.coverCaption}
         </Typography>

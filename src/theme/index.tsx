@@ -7,6 +7,7 @@ import { palette } from './palette';
 import { typography } from './typography';
 import { componentsOverrides } from './overrides';
 import RightToLeft from './options/right-to-left';
+import MotionLazy from 'src/components/animate/motion-lazy';
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
   const theme = useMemo(() => {
@@ -14,7 +15,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
       direction: 'rtl',
       palette,
       typography,
-      shape: { borderRadius: 12 },
+      shape: { borderRadius: 8 },
       breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1440 } },
     });
     base.components = componentsOverrides(base) as typeof base.components;
@@ -25,7 +26,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     <RightToLeft>
       <MuiThemeProvider theme={theme}>
         <CssBaseline />
-        {children}
+        <MotionLazy>{children}</MotionLazy>
       </MuiThemeProvider>
     </RightToLeft>
   );

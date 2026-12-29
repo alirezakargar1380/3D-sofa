@@ -39,7 +39,7 @@ export default function HomeCategories() {
                 sx={{
                   position: 'relative',
                   display: 'block',
-                  borderRadius: 5,
+                  borderRadius: 2.5,
                   overflow: 'hidden',
                   textDecoration: 'none',
                   '&:hover img': { transform: 'scale(1.06)' },

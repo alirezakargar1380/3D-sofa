@@ -69,7 +69,7 @@ export default function ShopView({ initialCategory = 'همه' }: { initialCatego
             />
           ))}
         </Stack>
-        <FormControl size="small" sx={{ minWidth: 200, bgcolor: 'common.white', borderRadius: 3 }}>
+        <FormControl size="small" sx={{ minWidth: 200, bgcolor: 'common.white', borderRadius: 2 }}>
           <InputLabel>مرتب‌سازی</InputLabel>
           <Select value={sort} label="مرتب‌سازی" onChange={(event) => setSort(event.target.value)}>
             {sortOptions.map((option) => (

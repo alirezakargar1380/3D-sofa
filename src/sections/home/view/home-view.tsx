@@ -5,6 +5,7 @@ import { Container, Stack } from '@mui/material';
 import HomeHero from '../home-hero';
 import HomeCategories from '../home-categories';
 import HomeBestSellers from '../home-best-sellers';
+import HomeSofaEditor from '../home-sofa-editor';
 import HomeWhyNesta from '../home-why-nesta';
 import HomeTestimonials from '../home-testimonials';
 import HomeBlogTeaser from '../home-blog-teaser';
@@ -19,6 +20,7 @@ export default function HomeView() {
         <HomeHero />
         <HomeCategories />
         <HomeBestSellers />
+        <HomeSofaEditor />
         <HomeWhyNesta />
         <HomeTestimonials />
         <HomeBlogTeaser />

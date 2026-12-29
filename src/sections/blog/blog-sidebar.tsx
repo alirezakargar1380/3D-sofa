@@ -74,7 +74,7 @@ export default function BlogSidebar({ post }: Props) {
       </Card>
 
       {/* Newsletter */}
-      <Box sx={{ borderRadius: 5, bgcolor: 'grey.900', color: 'common.white', p: 3 }}>
+      <Box sx={{ borderRadius: 2.5, bgcolor: 'grey.900', color: 'common.white', p: 3 }}>
         <Stack spacing={2}>
           <Typography variant="subtitle1">عضو خبرنامه شوید</Typography>
           <Typography variant="body2" sx={{ color: 'grey.400' }}>

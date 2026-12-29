@@ -166,7 +166,7 @@ export default function ProductBuyPanel({ product }: { product: Product }) {
         </Button>
       </Stack>
 
-      <Stack spacing={1.25} sx={{ bgcolor: 'background.neutral', borderRadius: 4, p: 2.5 }}>
+      <Stack spacing={1.25} sx={{ bgcolor: 'background.neutral', borderRadius: 2, p: 2.5 }}>
         {trustRows.map((row) => (
           <Stack key={row.text} direction="row" alignItems="center" spacing={1.5}>
             <Iconify icon={row.icon} width={22} sx={{ color: 'primary.main' }} />
