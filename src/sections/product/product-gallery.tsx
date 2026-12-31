@@ -54,7 +54,7 @@ export default function ProductGallery({ product }: { product: Product }) {
         >
           {product.gallery.map((src, index) => (
             <SwiperSlide key={index}>
-              <Image src={src} alt={`${product.name} - تصویر ${index + 1}`} ratio="4/3" priority={index === 0} />
+              <Image src={src} alt={`${product.name} - تصویر ${index + 1}`} ratio="1/1" priority={index === 0} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -106,7 +106,7 @@ export default function ProductGallery({ product }: { product: Product }) {
               '&:hover': { opacity: 1 },
             }}
           >
-            <Image src={src} alt="" ratio="4/3" />
+            <Image src={src} alt="" ratio="1/1" />
           </Box>
         ))}
       </Stack>

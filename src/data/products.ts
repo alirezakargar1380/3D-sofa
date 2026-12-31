@@ -3,8 +3,11 @@ import type { Product } from 'src/types/product';
 // All images are local files in public/ — never external image links.
 // Replace placeholder.webp paths with real product photos when ready.
 const PLACEHOLDER = '/assets/images/placeholder.webp';
-const img = () => PLACEHOLDER;
-const gallery = () => [PLACEHOLDER, PLACEHOLDER, PLACEHOLDER, PLACEHOLDER];
+const PRODUCTS_IMAGE = '/assets/products/';
+const img = (name?: string) => PRODUCTS_IMAGE + name;
+const gallery = (paths: string[]) => {
+  return paths?.map((path) => PRODUCTS_IMAGE + path)
+};
 
 export const productCategories = ['همه', 'مدرن', 'کلاسیک', 'ال', 'راحتی'];
 
@@ -30,9 +33,21 @@ const reviews = (a: string, b: string) => [
 
 export const products: Product[] = [
   {
-    id: 'p1', slug: 'milano-3-seater', name: 'مبل سه‌نفره میلانو', category: 'مدرن',
+    id: 'p1', slug: 'milano-3-seater',
+    name: 'مبل 7 نفره مدل الوان', category: 'مدرن',
     fabric: 'بوکله کرم', price: 48900000, oldPrice: 61000000, rating: 4.9, reviews: 128,
-    image: img(), gallery: gallery(), badge: 'پرفروش',
+    image: img('sofa-webp/alvan/cover-alvan.webp'),
+    gallery: gallery([
+      'sofa-webp/alvan/cover-alvan.webp',
+      'sofa-webp/alvan/img_3633.webp',
+      'sofa-webp/alvan/img_3634.webp',
+      'sofa-webp/alvan/img_3635.webp',
+      'sofa-webp/alvan/img_3636.webp',
+      'sofa-webp/alvan/img_3637.webp',
+      'sofa-webp/alvan/img_3638.webp',
+      'sofa-webp/alvan/img_3639.webp',
+    ]),
+    badge: 'پرفروش',
     colors: ['#EFE6D8', '#7D8F69', '#B85C38', '#9AA0A6'],
     colorNames: ['بوکله کرم', 'سبز مریم‌گلی', 'سفالی', 'طوسی'],
     sizes: ['دونفره', 'سه‌نفره', 'چهارنفره'],
@@ -45,9 +60,24 @@ export const products: Product[] = [
     ),
   },
   {
-    id: 'p2', slug: 'oslo-2-seater', name: 'مبل دونفره اسلو', category: 'مدرن',
+    id: 'p2',
+    slug: 'oslo-2-seater',
+    name: 'مبل 7 نفره مدل الوان بی',
+    category: 'مدرن',
     fabric: 'مخمل سبز', price: 32500000, rating: 4.8, reviews: 86,
-    image: img(), gallery: gallery(),
+    image: img('sofa-webp/alvan-b/cover-alvan-b.webp'),
+    gallery: gallery([
+      'sofa-webp/alvan-b/cover-alvan-b.webp',
+      'sofa-webp/alvan-b/img_2449.webp',
+      'sofa-webp/alvan-b/img_2450.webp',
+      'sofa-webp/alvan-b/img_2452.webp',
+      'sofa-webp/alvan-b/img_2453.webp',
+      'sofa-webp/alvan-b/img_2455.webp',
+      'sofa-webp/alvan-b/img_2456.webp',
+      'sofa-webp/alvan-b/img_2457.webp',
+      'sofa-webp/alvan-b/img_2458.webp',
+      'sofa-webp/alvan-b/img_2459.webp',
+    ]),
     colors: ['#7D8F69', '#EFE6D8', '#57493B'],
     colorNames: ['مخمل سبز', 'کرم', 'قهوه‌ای'],
     sizes: ['تک‌نفره', 'دونفره', 'سه‌نفره'],
@@ -60,9 +90,22 @@ export const products: Product[] = [
     ),
   },
   {
-    id: 'p3', slug: 'roma-corner', name: 'مبل ال روما', category: 'ال',
-    fabric: 'کتان سفالی', price: 64000000, oldPrice: 80000000, rating: 4.9, reviews: 64,
-    image: img(), gallery: gallery(), badge: '-۲۰٪',
+    id: 'p3', slug: 'roma-corner',
+    name: 'مبل لوتوس',
+    category: 'ال',
+    fabric: 'کتان سفالی',
+    price: 64000000, oldPrice: 80000000, rating: 4.9, reviews: 64,
+    image: img('sofa-webp/lotus-l-single-pouf/cover-lotus-l.webp'),
+    gallery: gallery([
+      'sofa-webp/lotus-l-single-pouf/cover-lotus-l.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3208.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3209.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3210.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3211.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3212.webp',
+      'sofa-webp/lotus-l-single-pouf/img_3213.webp',
+    ]),
+    badge: '-۲۰٪',
     colors: ['#B85C38', '#EFE6D8', '#3A2E24'],
     colorNames: ['کتان سفالی', 'کرم', 'قهوه‌ای تیره'],
     sizes: ['ال کوچک', 'ال بزرگ'],
@@ -75,9 +118,24 @@ export const products: Product[] = [
     ),
   },
   {
-    id: 'p4', slug: 'kyoto-lounge', name: 'مبل راحتی کیوتو', category: 'راحتی',
+    id: 'p4', slug: 'kyoto-lounge',
+    name: 'مبل مینیمال',
+    category: 'راحتی',
     fabric: 'پارچه جو دوسر', price: 41000000, rating: 4.7, reviews: 52,
-    image: img(), gallery: gallery(),
+    image: img('sofa-webp/minimal-nice-wooden-arm/cover-minimal-nice.webp'),
+    gallery: gallery([
+      'sofa-webp/minimal-nice-wooden-arm/cover-minimal-nice.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2133.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2134.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2135.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2136.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2137.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2140.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2143.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2144.webp',
+      'sofa-webp/minimal-nice-wooden-arm/img_2146.webp',
+
+    ]),
     colors: ['#E5D9C8', '#A9BC96', '#B85C38'],
     colorNames: ['جو دوسر', 'سبز روشن', 'سفالی'],
     sizes: ['دونفره', 'سه‌نفره'],
@@ -88,67 +146,7 @@ export const products: Product[] = [
       'فرم گرد و نرمش حس آرامش عجیبی می‌ده، گوشه دنج خونه‌مون شده.',
       'پارچه‌اش لک رو خوب تحمل می‌کنه، با بچه کوچیک نجاتمون داده.'
     ),
-  },
-  {
-    id: 'p5', slug: 'paris-classic', name: 'مبل کلاسیک پاریس', category: 'کلاسیک',
-    fabric: 'مخمل کرم', price: 72500000, rating: 4.8, reviews: 41,
-    image: img(), gallery: gallery(), badge: 'جدید',
-    colors: ['#EFE6D8', '#8A6D4F', '#5C6E4C'],
-    colorNames: ['مخمل کرم', 'طلایی', 'سبز تیره'],
-    sizes: ['سه‌نفره', 'ست هفت‌نفره'],
-    description:
-      'پاریس با لمسه‌کاری دستی، دسته‌های منحنی و پایه‌های خراطی‌شده، شکوه کلاسیک را به پذیرایی شما می‌آورد؛ ساخته‌شده برای سال‌ها مهمانی.',
-    specs: defaultSpecs('۲۳۰ × ۱۰۰ × ۹۵ سانتی‌متر', 'مخمل', '۷۲ کیلوگرم'),
-    reviewsList: reviews(
-      'لمسه‌کاریش کار دست معلومه، پذیرایی‌مون رو متحول کرد.',
-      'سنگین و محکمه، حس مبل‌های قدیمی باکیفیت رو می‌ده.'
-    ),
-  },
-  {
-    id: 'p6', slug: 'venice-corner', name: 'مبل ال ونیز', category: 'ال',
-    fabric: 'بوکله سفید', price: 58900000, oldPrice: 69000000, rating: 4.6, reviews: 37,
-    image: img(), gallery: gallery(),
-    colors: ['#F5EFE6', '#CBB99F', '#7D8F69'],
-    colorNames: ['بوکله سفید', 'بژ', 'سبز مریم‌گلی'],
-    sizes: ['ال کوچک', 'ال بزرگ'],
-    description:
-      'ونیز، ال مینیمال با بوکله سفید و فرم ابرمانند؛ انتخابی روشن و لطیف برای نشیمن‌های مدرن که نور را دوبرابر می‌کند.',
-    specs: defaultSpecs('۲۶۰ × ۱۶۰ × ۸۰ سانتی‌متر', 'بوکله', '۷۶ کیلوگرم'),
-    reviewsList: reviews(
-      'سفیدیش خونه رو خیلی روشن‌تر نشون می‌ده، عاشقشم.',
-      'نرم و ابریه، فقط برای نگهداری سفیدش باید مراقب بود.'
-    ),
-  },
-  {
-    id: 'p7', slug: 'berlin-modern', name: 'مبل مدرن برلین', category: 'مدرن',
-    fabric: 'پارچه طوسی', price: 36700000, rating: 4.5, reviews: 73,
-    image: img(), gallery: gallery(),
-    colors: ['#9AA0A6', '#3A2E24', '#B85C38'],
-    colorNames: ['طوسی', 'زغالی', 'سفالی'],
-    sizes: ['دونفره', 'سه‌نفره', 'چهارنفره'],
-    description:
-      'برلین با خطوط صاف و هندسی، برای دفتر کار و نشیمن‌های مینیمال طراحی شده است؛ مقاوم، کاربردی و بدون حاشیه.',
-    specs: defaultSpecs('۲۱۰ × ۹۰ × ۸۴ سانتی‌متر', 'پارچه مقاوم', '۵۴ کیلوگرم'),
-    reviewsList: reviews(
-      'برای دفتر کارمون خریدیم، هم رسمیه هم راحت.',
-      'پارچه‌اش ضد لکه واقعاً کار می‌کنه.'
-    ),
-  },
-  {
-    id: 'p8', slug: 'shiraz-relax', name: 'مبل راحتی شیراز', category: 'راحتی',
-    fabric: 'کتان بژ', price: 29800000, oldPrice: 35000000, rating: 4.7, reviews: 95,
-    image: img(), gallery: gallery(), badge: '-۱۵٪',
-    colors: ['#E5D9C8', '#B85C38', '#7D8F69'],
-    colorNames: ['کتان بژ', 'سفالی', 'سبز'],
-    sizes: ['تک‌نفره', 'دونفره'],
-    description:
-      'شیراز، راحتی صمیمی با کتان بژ و کوسن‌های بزرگ پر؛ مبلی برای عصرهای طولانی، فیلم دیدن و چرت‌های کوتاه.',
-    specs: defaultSpecs('۱۵۰ × ۹۵ × ۸۸ سانتی‌متر', 'کتان', '۳۹ کیلوگرم'),
-    reviewsList: reviews(
-      'قیمتش نسبت به کیفیتش فوق‌العاده‌ست.',
-      'کوسن‌هاش خیلی نرمن، دیگه از روش بلند نمی‌شم!'
-    ),
-  },
+  }
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
