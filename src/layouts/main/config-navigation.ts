@@ -3,7 +3,7 @@ import { paths } from 'src/routes/paths';
 export const navItems = [
   { title: 'خانه', path: paths.home },
   { title: 'فروشگاه', path: paths.shop },
-  { title: 'کالکشن‌ها', path: paths.collections },
+  // { title: 'کالکشن‌ها', path: paths.collections },
   { title: 'وبلاگ', path: paths.blog.root },
   { title: 'درباره ما', path: paths.about },
 ];
